@@ -1,10 +1,21 @@
-# Sports Elo — MMA Value Betting
+# 🥊 MMA Elo — Fight-Outcome Predictor & Analysis
 
-An Elo-based engine that rates fighters, predicts matchups, and flags **value
-bets** (where the model's win probability beats the bookmaker's price). Built
-for MMA first, but the Elo core is sport-agnostic.
+![python](https://img.shields.io/badge/python-3.11-blue)
+![model](https://img.shields.io/badge/model-Elo%20%2B%20logistic%20blender-orange)
+![verdict](https://img.shields.io/badge/verdict-validated%20predictor%2C%20no%20market%20edge-red)
+
+A hybrid **Elo + machine-learning** model that predicts MMA fights and analyzes *what actually drives wins*. A full, honest data-science case study: I set out to beat the betting market, built a genuinely strong predictor — and proved rigorously that it **doesn't** beat the closing line.
 
 > ⚠️ A **fight predictor & analysis tool — not a beat-the-moneyline system.** Model estimates only. Not financial advice. Bet responsibly and legally.
+
+## Key results at a glance
+
+| Question | Answer |
+|---|---|
+| Predicts better than chance? | ✅ **62.5%** out-of-sample (vs 50% coin flip), proven real signal |
+| Probabilities honest? | ✅ **Well calibrated** (ECE 0.017; passes 2 goodness-of-fit tests) |
+| Beats the betting market? | ❌ **No** — closing line is sharper (65.6%, *p* < 0.001) |
+| Live test (unseen White House card) | ✅ **5/7 correct**, incl. Gane over Pereira |
 
 📖 **Read the full story (case study):** [REPORT.md](REPORT.md)
 📊 **Findings summary:** [docs/FINDINGS.md](docs/FINDINGS.md) · 📄 **Technical report:** [docs/MODEL_REPORT.md](docs/MODEL_REPORT.md) · 🖥️ **Interactive dashboard:** run the app → `/dashboard.html`
