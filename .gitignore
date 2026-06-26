@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*.json
+data/*.csv
+data/*.sqlite
+!data/.gitkeep
+.DS_Store

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>MMA Elo — Value Betting</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🥊 MMA Elo</h1>
+    <p class="status">Fight predictor &amp; analysis — not a betting tool · <a href="/dashboard.html" style="color:var(--accent)">📊 Findings</a></p>
+    <p id="status" class="status">loading…</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="value">Value Bets</button>
+    <button class="tab" data-tab="rankings">Rankings</button>
+    <button class="tab" data-tab="predict">Predict</button>
+    <button class="tab" data-tab="backtest">Backtest</button>
+  </nav>
+
+  <main>
+    <section id="value" class="panel active">
+      <div class="controls">
+        <label>Min edge %
+          <input id="minEdge" type="number" value="0" step="1" min="0" />
+        </label>
+        <label>Kelly fraction
+          <input id="kelly" type="number" value="0.25" step="0.05" min="0" max="1" />
+        </label>
+        <button id="loadValue">Find value</button>
+      </div>
+      <div id="valueOut" class="out"></div>
+    </section>
+
+    <section id="rankings" class="panel">
+      <div class="controls">
+        <label>Min fights
+          <input id="minMatches" type="number" value="1" min="1" />
+        </label>
+        <button id="loadRankings">Refresh</button>
+      </div>
+      <div id="rankingsOut" class="out"></div>
+    </section>
+
+    <section id="predict" class="panel">
+      <div class="controls">
+        <input id="fa" list="fighters" placeholder="Fighter A" />
+        <input id="fb" list="fighters" placeholder="Fighter B" />
+        <datalist id="fighters"></datalist>
+        <button id="runPredict">Predict</button>
+      </div>
+      <div id="predictOut" class="out"></div>
+    </section>
+
+    <section id="backtest" class="panel">
+      <div class="controls">
+        <label class="check"><input id="doGrid" type="checkbox" /> Run grid search</label>
+        <button id="runBacktest">Run backtest</button>
+      </div>
+      <p class="hint">Walk-forward test of model accuracy. Lower log-loss = better probability estimates.</p>
+      <div id="backtestOut" class="out"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer">Model estimates only — not financial advice. Bet responsibly.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

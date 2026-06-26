@@ -1,0 +1,75 @@
+{
+  "title": "MMA Elo — Predictor Analysis",
+  "subtitle": "A fight-outcome prediction & analysis model. NOT a beat-the-moneyline tool.",
+  "verdict": "Beats chance and gut-feel, is well-calibrated and leak-free — but does NOT beat the closing line. Use it to understand fights, not to print money.",
+  "performance": {
+    "sample": "3,503 out-of-sample fights (2015–2023, rolling-origin)",
+    "rows": [
+      {"name": "Coin flip", "acc": 0.500, "logloss": 0.693},
+      {"name": "Our model", "acc": 0.625, "logloss": 0.645},
+      {"name": "Closing line (market)", "acc": 0.656, "logloss": 0.616}
+    ]
+  },
+  "calibration": {
+    "ece": 0.017, "mce": 0.055, "reliability": 0.0007,
+    "spiegelhalter_p": 0.48, "hosmer_lemeshow_p": 0.42,
+    "verdict": "Well calibrated — a stated 65% really wins ~65%. Both goodness-of-fit tests pass.",
+    "curve": [
+      {"pred": 0.162, "actual": 0.108},
+      {"pred": 0.261, "actual": 0.271},
+      {"pred": 0.355, "actual": 0.320},
+      {"pred": 0.451, "actual": 0.459},
+      {"pred": 0.549, "actual": 0.553},
+      {"pred": 0.645, "actual": 0.618},
+      {"pred": 0.739, "actual": 0.763},
+      {"pred": 0.827, "actual": 0.882}
+    ]
+  },
+  "predictors": [
+    {"name": "Elo rating gap", "z": 12.8, "dir": "+", "note": "the backbone — past results"},
+    {"name": "Age", "z": -6.5, "dir": "-", "note": "younger fighter wins"},
+    {"name": "Strikes absorbed / fight", "z": -7.7, "dir": "-", "note": "good defense wins"},
+    {"name": "Sig. strikes landed / fight", "z": 6.8, "dir": "+", "note": "striking volume"},
+    {"name": "Takedowns / fight", "z": 6.2, "dir": "+", "note": "grappling control"},
+    {"name": "Avg opponent Elo", "z": 4.5, "dir": "+", "note": "strength of schedule — WHO you fought"},
+    {"name": "Southpaw vs orthodox", "z": 3.1, "dir": "+", "note": "stance edge"},
+    {"name": "Distance striking share", "z": 2.7, "dir": "+", "note": "striker style"},
+    {"name": "Reach", "z": 2.4, "dir": "+", "note": "length edge"}
+  ],
+  "not_predictive": [
+    "KO power (knockdowns)", "Height", "Raw fight count (experience)",
+    "Win streak / momentum", "Career win rate (already in Elo)",
+    "Control time", "Ground-strike share", "Takedown accuracy",
+    "Prime-age & age×winrate interactions", "Natural weight class", "Weight cut / missed weight*"
+  ],
+  "market": {
+    "model_logloss": 0.645, "market_logloss": 0.616,
+    "model_acc": 0.625, "market_acc": 0.656,
+    "dm_t": 6.08, "dm_p": 0.001,
+    "verdict": "The closing line is significantly sharper than the model (p<0.001). The market prices in everything we have plus late info & money flow."
+  },
+  "roi": {
+    "flat_roi": 0.015, "roi_p": 0.51, "drawdown": 1.0,
+    "verdict": "Flat ROI looks ~+1.5% but is statistically indistinguishable from zero (p≈0.5) with ruinous (~100%) drawdown. No real betting edge at closing odds."
+  },
+  "demo": {
+    "event": "UFC Freedom 250 (White House)", "date": "2026-06-14",
+    "record": "5 / 7 correct (model never saw this card)",
+    "highlights": [
+      "✅ Correctly leaned Ciryl Gane over Alex Pereira (51%) — Gane TKO R2",
+      "✅ O'Malley, Nickal, Ruffy, Hokit all called correctly",
+      "❌ Missed Topuria (68% fav) — Gaethje upset TKO R4",
+      "❌ Missed Lopes–Garcia coin flip"
+    ]
+  },
+  "limits": {
+    "ceiling": "Even the sharpest signal (the closing line) only hits ~65.6%. MMA is extremely high-variance — one punch ends a fight — so there is a hard prediction ceiling no model or eye-test breaks.",
+    "no_vision": "No fight-video / technique data. It would add signal mainly on gross mismatches (already captured numerically) — less so on close elite fights, which is where bets are decided.",
+    "weight_note": "*Weight cut: directional (missers win ~44% vs 50%) but too rare (1.3%) to reach significance."
+  },
+  "edges_untested": [
+    "Opening / early lines before sharp money corrects them (CLV)",
+    "Method / finish prop markets (softer, technique-driven)",
+    "Smaller promotions with less efficient lines"
+  ]
+}

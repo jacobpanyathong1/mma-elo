@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>MMA Elo — Findings Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 12px 60px; }
+    .verdict { background: var(--panel-2); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px;
+      margin: 10px 0 18px; font-size: 0.95rem; }
+    h2.section { font-size: 1.05rem; margin: 22px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+    .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .metric .big { font-size: 1.6rem; font-weight: 700; }
+    .metric .lbl { color: var(--muted); font-size: 0.78rem; }
+    .barrow { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 0.84rem; }
+    .barrow .nm { width: 200px; flex-shrink: 0; color: var(--text); }
+    .barrow .track { flex: 1; background: var(--panel-2); border-radius: 4px; height: 16px; overflow: hidden; }
+    .barrow .fill { height: 100%; border-radius: 4px; }
+    .barrow .val { width: 64px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pos { background: var(--good); } .neg { background: var(--bad); }
+    .pill { display: inline-block; background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; margin: 3px 4px 0 0; }
+    .good-txt { color: var(--good); } .bad-txt { color: var(--bad); }
+    .note { color: var(--muted); font-size: 0.8rem; }
+    .demo-item { font-size: 0.86rem; padding: 3px 0; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.cmp th, table.cmp td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); }
+    table.cmp td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .topnav a { color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+    svg text { fill: var(--muted); font-size: 9px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header style="text-align:left">
+      <p class="topnav"><a href="/">← back to app</a> &nbsp;·&nbsp; <a href="/REPORT.md">📖 Read the full report &amp; story →</a></p>
+      <h1 id="title" style="font-size:1.5rem;margin:4px 0">📊 Findings</h1>
+      <p id="subtitle" class="status"></p>
+    </header>
+    <div id="verdict" class="verdict"></div>
+
+    <h2 class="section">1. Predictive performance <span class="note" id="perf-sample"></span></h2>
+    <div id="perf"></div>
+    <p class="note">Accuracy on fights the model never trained on. Coin flip = 50%; the closing line is the practical ceiling.</p>
+
+    <h2 class="section">2. Calibration — are the probabilities honest?</h2>
+    <div class="grid2">
+      <div class="metric"><div class="big good-txt" id="cal-ece"></div><div class="lbl">Expected Calibration Error (lower better)</div></div>
+      <div class="metric"><div class="big" id="cal-tests"></div><div class="lbl">Goodness-of-fit tests (Spiegelhalter / Hosmer–Lemeshow)</div></div>
+    </div>
+    <p class="note" id="cal-verdict" style="margin-top:8px"></p>
+    <div id="cal-plot" style="text-align:center;margin-top:6px"></div>
+
+    <h2 class="section">3. What actually predicts winning</h2>
+    <p class="note">Significant predictors (multivariate logistic, bar = strength |z|; green helps, red = older/worse).</p>
+    <div id="predictors"></div>
+    <h3 style="font-size:0.9rem;margin:14px 0 6px">Tested but NOT predictive:</h3>
+    <div id="not-pred"></div>
+
+    <h2 class="section">4. Vs. the market — the honest result</h2>
+    <table class="cmp">
+      <thead><tr><th>Forecast</th><th class="num">Log loss</th><th class="num">Accuracy</th></tr></thead>
+      <tbody id="market-rows"></tbody>
+    </table>
+    <p class="note" id="market-verdict" style="margin-top:8px"></p>
+    <div class="metric" style="margin-top:10px"><div class="lbl">Betting ROI at closing odds</div><div id="roi-verdict" style="margin-top:4px;font-size:0.9rem"></div></div>
+
+    <h2 class="section">5. Live test — UFC White House card</h2>
+    <div class="metric">
+      <div class="big" id="demo-record"></div>
+      <div class="lbl" id="demo-event"></div>
+      <div id="demo-highlights" style="margin-top:8px"></div>
+    </div>
+
+    <h2 class="section">6. Limits & where an edge might still hide</h2>
+    <div id="limits"></div>
+    <h3 style="font-size:0.9rem;margin:14px 0 6px">Untested avenues for a real edge:</h3>
+    <div id="edges"></div>
+  </div>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
